@@ -1,0 +1,10 @@
+criar a página inicial com o vídeo
+
+atualizar as conquistas do ale
+
+adicionar quantos marlboros ele compraria com o valor atual da dívida
+
+adicionar quantos monster ele compraria com o valor atual da dívida
+
+---
+

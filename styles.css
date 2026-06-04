@@ -1,0 +1,1049 @@
+:root {
+  --nubank-purple: #820ad1;
+  --purple-deep: #3c075f;
+  --ink: #ffffff;
+  --muted: rgba(255, 255, 255, 0.72);
+  --paper: rgba(255, 255, 255, 0.1);
+  --line: rgba(255, 255, 255, 0.16);
+  --space: #171321;
+  --space-soft: #241634;
+  --glass: rgba(255, 255, 255, 0.1);
+  --glass-strong: rgba(255, 255, 255, 0.16);
+  --success: #0f8f5f;
+  --warning: #f4b000;
+  --radius: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background:
+    radial-gradient(circle at 12% 6%, rgba(244, 176, 0, 0.2), transparent 22rem),
+    radial-gradient(circle at 82% 14%, rgba(130, 10, 209, 0.42), transparent 28rem),
+    radial-gradient(circle at 50% 80%, rgba(255, 255, 255, 0.08), transparent 22rem),
+    linear-gradient(135deg, #171321 0%, #2b1644 48%, #3c075f 100%);
+  background-attachment: fixed;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  border-radius: var(--radius);
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--nubank-purple), #b01ce8);
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background 160ms ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, #6f08b2, #f4b000);
+  box-shadow: 0 10px 24px rgba(244, 176, 0, 0.2);
+}
+
+.app-shell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0 56px;
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 24px;
+  align-items: stretch;
+  min-height: 360px;
+  padding: 36px;
+  border-radius: 16px;
+  color: #ffffff;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(244, 176, 0, 0.2), transparent 24rem),
+    radial-gradient(circle at 78% 32%, rgba(255, 255, 255, 0.15), transparent 18rem),
+    linear-gradient(135deg, #171321 0%, #3c075f 48%, #820ad1 100%);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  right: 21%;
+  top: 34px;
+  width: min(34vw, 420px);
+  aspect-ratio: 1.6;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 18px;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.78) 0 56px, transparent 56px) 34px 34px /
+      86px 42px no-repeat,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.05));
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.24);
+  transform: rotate(-8deg);
+}
+
+.hero::after {
+  content: "NUBANK";
+  position: absolute;
+  right: 10%;
+  bottom: 32px;
+  color: rgba(255, 255, 255, 0.22);
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  align-self: end;
+  max-width: 760px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 18px;
+  max-width: 840px;
+  font-size: clamp(2.6rem, 7vw, 5.8rem);
+  line-height: 0.95;
+  letter-spacing: 0;
+}
+
+h2 {
+  margin-bottom: 0;
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  letter-spacing: 0;
+}
+
+.hero p:not(.eyebrow) {
+  max-width: 680px;
+  margin-bottom: 0;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.status-card,
+.metric-card,
+.chart-section,
+.projection-list,
+.control-panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--glass);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.16);
+  backdrop-filter: blur(10px);
+}
+
+.status-card {
+  position: relative;
+  z-index: 1;
+  align-self: end;
+  min-width: 0;
+  padding: 24px;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.status-label,
+.metric-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.status-card .status-label,
+.status-card #currentMonthLabel,
+.status-card .goal-meter span,
+.status-card .goal-meter small {
+  color: #6b6375;
+}
+
+.status-card strong {
+  display: block;
+  margin: 16px 0 8px;
+  color: var(--nubank-purple);
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+#currentDebt {
+  max-width: 100%;
+  font-size: clamp(1.45rem, 4vw, 3rem);
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
+
+.goal-meter {
+  display: grid;
+  gap: 6px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.goal-meter span,
+.goal-meter small {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.goal-meter strong {
+  margin: 0;
+  color: #171321;
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.goal-meter small {
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+
+.share-snapshot {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 18px;
+  font-weight: 900;
+}
+
+.snapshot-preview {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.snapshot-preview[hidden] {
+  display: none;
+}
+
+.snapshot-preview img {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.snapshot-preview a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  border-radius: var(--radius);
+  color: #171321;
+  background: #f4b000;
+  font-size: 0.9rem;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.control-panel {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+  padding: 18px;
+}
+
+label {
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 750;
+}
+
+input[type="date"],
+input[type="text"],
+input[type="number"] {
+  width: 100%;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0 12px;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+input:disabled {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+  cursor: default;
+  opacity: 1;
+}
+
+input:focus {
+  outline: 3px solid rgba(130, 10, 209, 0.18);
+  border-color: var(--nubank-purple);
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.metric-card {
+  padding: 20px;
+}
+
+.metric-card strong {
+  display: block;
+  margin: 12px 0 6px;
+  font-size: clamp(1.45rem, 3vw, 2.1rem);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  color: #ffffff;
+}
+
+.metric-card small {
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.chart-section,
+.achievements-section,
+.equivalence-section,
+.timeline-section,
+.musk-section,
+.projection-list {
+  margin-top: 22px;
+  padding: 22px;
+}
+
+.section-header {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.section-header .eyebrow {
+  color: #f4b000;
+}
+
+.scroll-hint {
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 900;
+}
+
+.month-controls {
+  display: grid;
+  grid-template-columns: 44px minmax(160px, 280px) 44px;
+  gap: 10px;
+  align-items: center;
+}
+
+.month-controls button {
+  width: 44px;
+  height: 44px;
+  font-size: 1.35rem;
+  font-weight: 900;
+}
+
+input[type="range"] {
+  accent-color: var(--nubank-purple);
+}
+
+.chart-wrap {
+  position: relative;
+  width: 100%;
+  min-height: 280px;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 280px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+canvas.is-dragging {
+  cursor: grabbing;
+}
+
+.chart-tooltip {
+  position: absolute;
+  z-index: 2;
+  min-width: 180px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius);
+  color: #ffffff;
+  background: rgba(23, 19, 33, 0.92);
+  box-shadow: 0 14px 34px rgba(23, 19, 33, 0.24);
+  pointer-events: none;
+}
+
+.achievements-section {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--glass);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.16);
+  backdrop-filter: blur(10px);
+}
+
+.achievement-title-wrap {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  min-width: 0;
+}
+
+.achievement-trophy {
+  width: 56px;
+  height: 56px;
+  flex: 0 0 auto;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 18px rgba(244, 176, 0, 0.26));
+}
+
+.achievement-count {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 8px;
+  padding: 0 10px;
+  border-radius: 999px;
+  color: #171321;
+  background: #f4b000;
+  font-size: 0.84rem;
+  font-weight: 900;
+}
+
+.achievement-count.is-platinum {
+  color: #171321;
+  background: linear-gradient(90deg, #f8f8ff, #f4b000);
+}
+
+.achievement-cards {
+  display: grid;
+  grid-auto-columns: minmax(250px, 300px);
+  grid-auto-flow: column;
+  gap: 14px;
+  margin-inline: -4px;
+  padding: 4px 4px 14px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-padding-inline: 4px;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: var(--nubank-purple) #efe5f5;
+}
+
+.achievement-card {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.1);
+  scroll-snap-align: start;
+  overflow: hidden;
+}
+
+.achievement-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 0%, rgba(255, 255, 255, 0.72) 48%, transparent 58%);
+  opacity: 0;
+  transform: translateX(-100%);
+  transition:
+    opacity 180ms ease,
+    transform 280ms ease;
+}
+
+.achievement-card.is-unlocked:hover::before {
+  opacity: 0.9;
+  transform: translateX(100%);
+}
+
+.achievement-card.is-unlocked {
+  border-color: rgba(130, 10, 209, 0.36);
+  box-shadow: 0 14px 34px rgba(244, 176, 0, 0.12);
+}
+
+.achievement-card.is-locked {
+  opacity: 0.72;
+  filter: grayscale(0.8);
+}
+
+.achievement-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 999px;
+  color: #ffffff;
+  background: #8d8497;
+  font-size: 1.6rem;
+  box-shadow: inset 0 -8px 14px rgba(0, 0, 0, 0.16);
+}
+
+.achievement-icon span {
+  position: relative;
+  z-index: 1;
+}
+
+.trophy-bronze.is-unlocked {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(154, 91, 50, 0.18) 100%);
+}
+
+.trophy-bronze .achievement-icon {
+  background: linear-gradient(135deg, #9a5b32, #d79962);
+}
+
+.trophy-silver.is-unlocked {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(142, 153, 168, 0.18) 100%);
+}
+
+.trophy-silver .achievement-icon {
+  background: linear-gradient(135deg, #8e99a8, #e3e8ef);
+}
+
+.trophy-gold.is-unlocked {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(244, 176, 0, 0.2) 100%);
+}
+
+.trophy-gold .achievement-icon {
+  background: linear-gradient(135deg, #b87900, #f4b000);
+}
+
+.trophy-platinum.is-unlocked {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(169, 140, 255, 0.2) 100%);
+  box-shadow: 0 18px 42px rgba(130, 10, 209, 0.16);
+}
+
+.trophy-platinum .achievement-icon {
+  background: linear-gradient(135deg, #d9f7ff, #ffffff 45%, #a98cff);
+}
+
+.achievement-copy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 8px;
+}
+
+.trophy-meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.achievement-copy span,
+.achievement-copy small {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.achievement-copy strong {
+  color: #ffffff;
+  font-size: 1.15rem;
+  line-height: 1.15;
+}
+
+.achievement-copy p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.achievement-progress {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.achievement-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--nubank-purple), #f4b000);
+}
+
+.equivalence-section {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--glass);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.16);
+  backdrop-filter: blur(10px);
+}
+
+.equivalence-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.equivalence-card {
+  display: grid;
+  grid-template-rows: 150px 1fr;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.equivalence-image {
+  display: block;
+  overflow: hidden;
+  background: #f4eef8;
+}
+
+.equivalence-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 180ms ease;
+}
+
+.equivalence-card:hover img {
+  transform: scale(1.04);
+}
+
+.equivalence-copy {
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+}
+
+.equivalence-copy span,
+.equivalence-copy small {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.equivalence-copy strong {
+  color: #f4b000;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+.equivalence-copy p {
+  margin: 0;
+  color: #ffffff;
+  font-weight: 900;
+}
+
+.equivalence-progress {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.equivalence-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--nubank-purple), #f4b000);
+}
+
+.timeline-section {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--glass);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.16);
+  backdrop-filter: blur(10px);
+}
+
+.timeline-milestones {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  position: relative;
+}
+
+.timeline-milestones::before {
+  content: "";
+  position: absolute;
+  top: 27px;
+  right: 10%;
+  left: 10%;
+  height: 2px;
+  background: var(--line);
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.timeline-dot {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  background: var(--space-soft);
+  font-weight: 900;
+}
+
+.timeline-item.is-reached .timeline-dot {
+  border-color: var(--nubank-purple);
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--nubank-purple), #f4b000);
+  box-shadow: 0 12px 26px rgba(130, 10, 209, 0.2);
+}
+
+.timeline-copy {
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.timeline-copy span,
+.timeline-copy small {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.timeline-copy strong {
+  color: #ffffff;
+  font-size: 1.22rem;
+}
+
+.timeline-copy p {
+  margin: 0;
+  color: #f4b000;
+  font-weight: 900;
+}
+
+.musk-section {
+  border: 1px solid rgba(130, 10, 209, 0.24);
+  border-radius: var(--radius);
+  color: #ffffff;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(244, 176, 0, 0.2), transparent 24rem),
+    radial-gradient(circle at 78% 32%, rgba(255, 255, 255, 0.15), transparent 18rem),
+    linear-gradient(135deg, #171321 0%, #3c075f 48%, #820ad1 100%);
+  box-shadow: 0 24px 70px rgba(45, 25, 62, 0.18);
+  overflow: hidden;
+}
+
+.musk-section .eyebrow,
+.musk-section .scroll-hint {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.musk-eta {
+  min-height: 34px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  color: #171321;
+  background: #f4b000;
+  font-size: 0.9rem;
+  font-weight: 900;
+}
+
+.musk-dashboard {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.musk-card {
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.musk-card span,
+.musk-card small {
+  display: block;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.musk-card strong {
+  display: block;
+  margin: 10px 0 8px;
+  color: #ffffff;
+  font-size: clamp(1.45rem, 3vw, 2.1rem);
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+
+.musk-race {
+  margin: 4px 0 18px;
+}
+
+.musk-track {
+  position: relative;
+  height: 70px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.13) 0 1px, transparent 1px 9%),
+    rgba(255, 255, 255, 0.09);
+  overflow: hidden;
+}
+
+.musk-track::after {
+  content: "ELON";
+  position: absolute;
+  top: 17px;
+  right: 18px;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 900;
+}
+
+.musk-trail {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  background: linear-gradient(90deg, rgba(244, 176, 0, 0.42), rgba(255, 255, 255, 0));
+  transition: width 700ms ease;
+}
+
+.musk-rocket {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 0;
+  font-size: 2rem;
+  transform: translate(-50%, -50%);
+  transition: left 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: rocket-shake 900ms ease-in-out infinite alternate;
+}
+
+.musk-track-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.musk-chart-wrap {
+  position: relative;
+  min-height: 280px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.musk-chart-wrap canvas {
+  min-height: 280px;
+}
+
+@keyframes rocket-shake {
+  from {
+    transform: translate(-50%, -50%) rotate(-4deg);
+  }
+  to {
+    transform: translate(-50%, -54%) rotate(5deg);
+  }
+}
+
+.projection-list button {
+  min-height: 44px;
+  padding: 0 16px;
+  font-weight: 800;
+}
+
+.month-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.month-list-footer {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.month-list-footer span {
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.month-list-footer button {
+  min-height: 42px;
+}
+
+.month-card {
+  display: grid;
+  gap: 8px;
+  min-height: 126px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+  text-align: left;
+}
+
+.month-card:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 12px 30px rgba(244, 176, 0, 0.12);
+}
+
+.month-card.is-active {
+  border-color: #f4b000;
+  box-shadow: 0 0 0 3px rgba(244, 176, 0, 0.18);
+}
+
+.month-card strong {
+  font-size: 1.22rem;
+  overflow-wrap: anywhere;
+}
+
+.month-card small {
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.party-mode {
+  animation: celebrate 900ms ease-in-out infinite alternate;
+}
+
+@keyframes celebrate {
+  from {
+    filter: saturate(1);
+  }
+  to {
+    filter: saturate(1.4) hue-rotate(12deg);
+  }
+}
+
+@media (max-width: 880px) {
+  .hero,
+  .control-panel,
+  .dashboard-grid,
+  .equivalence-cards,
+  .timeline-milestones,
+  .musk-dashboard,
+  .month-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 26px;
+  }
+
+  .section-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .month-controls {
+    width: 100%;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+  }
+
+  .month-list-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .achievement-title-wrap {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 540px) {
+  .app-shell {
+    width: min(100% - 20px, 1180px);
+    padding-top: 10px;
+  }
+
+  .hero {
+    min-height: 560px;
+  }
+
+  .chart-section,
+  .achievements-section,
+  .equivalence-section,
+  .timeline-section,
+  .musk-section,
+  .projection-list,
+  .control-panel {
+    padding: 14px;
+  }
+
+  .timeline-milestones::before {
+    top: 0;
+    bottom: 0;
+    left: 27px;
+    width: 2px;
+    height: auto;
+  }
+
+  .timeline-item {
+    grid-template-columns: 56px minmax(0, 1fr);
+  }
+}
