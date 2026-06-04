@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ale Manha-Bagatti | Dividômetro</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Ale comendo o ROXINHO do CÚbank</p>
+          <h1 id="page-title">Dividômetro do Manha-Manha</h1>
+          <p>
+            Uma central de monitoramento profissional pra ver a graxa véia que o Ale vai fincar no CÚbank.
+          </p>
+        </div>
+
+        <aside class="status-card" aria-label="Resumo da dívida">
+          <span class="status-label">Dívida atual</span>
+          <strong id="currentDebt">R$ 0,00</strong>
+          <span id="currentMonthLabel">Atualizando...</span>
+          <div class="goal-meter" aria-label="Progresso da meta">
+            <span>Nossa meta</span>
+            <strong>R$ 1 BILHÃO de reais</strong>
+            <small id="goalProgress">0 / 1.000.000.000</small>
+          </div>
+          <button id="shareSnapshot" class="share-snapshot" type="button">Compartilhar print</button>
+          <div id="snapshotPreview" class="snapshot-preview" hidden>
+            <img id="snapshotImage" alt="Print gerado do Dividômetro" />
+            <a id="snapshotDownload" download="dividometro-manha.png">Baixar imagem</a>
+          </div>
+        </aside>
+      </section>
+
+      <section class="control-panel" aria-label="Controles de simulação">
+        <label>
+          Valor inicial da dívida
+          <input id="initialDebt" type="text" value="R$ 3.548,00" disabled />
+        </label>
+
+        <label>
+          Data inicial da dívida
+          <input id="startDate" type="text" value="03/05/2025" disabled />
+        </label>
+
+        <label>
+          Juros do rotativo ao mês (%)
+          <input id="monthlyRate" type="text" value="14%" disabled />
+        </label>
+
+        <label>
+          Meses de projeção
+          <input id="projectionMonths" type="text" value="150 meses (12,5 anos)" disabled />
+        </label>
+
+        <label>
+          Pagamento mensal do Ale
+          <input id="monthlyPayment" type="text" value="R$ 0,00" disabled />
+        </label>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="metric-card">
+          <span>Meta da graxa véia</span>
+          <strong>R$ 1.000.000.000</strong>
+          <small id="partyMessage">Ainda falta um tanto de boleto.</small>
+        </article>
+
+        <article class="metric-card">
+          <span>Juros acumulados</span>
+          <strong id="interestTotal">R$ 0,00</strong>
+          <small>Trabalho em silêncio.</small>
+        </article>
+
+        <article class="metric-card">
+          <span>Tempo até 1 bilhão</span>
+          <strong id="billionEta">Calculando...</strong>
+          <small></small>
+        </article>
+      </section>
+
+      <section class="achievements-section" aria-labelledby="achievements-title">
+        <div class="section-header">
+          <div class="achievement-title-wrap">
+            <img
+              class="achievement-trophy"
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Wikipedia%20gold%20trophy.png?width=96"
+              alt="Troféu dourado"
+            />
+            <div>
+              <p class="eyebrow">Conquistas desbloqueáveis</p>
+              <h2 id="achievements-title">Troféus da graxa</h2>
+              <span id="achievementCount" class="achievement-count">0/30 troféus rumo à platina</span>
+            </div>
+          </div>
+          <span class="scroll-hint">Role para o lado</span>
+        </div>
+        <div id="achievementCards" class="achievement-cards"></div>
+      </section>
+
+      <section class="equivalence-section" aria-labelledby="equivalence-title">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Equivalências da dívida</p>
+            <h2 id="equivalence-title">O que essa graxa já comprava?</h2>
+          </div>
+        </div>
+        <div id="equivalenceCards" class="equivalence-cards"></div>
+      </section>
+
+      <section class="timeline-section" aria-labelledby="timeline-title">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Linha do tempo de marcos</p>
+            <h2 id="timeline-title">Quando a graxa fica cada vez mais absurda?</h2>
+          </div>
+        </div>
+        <div id="timelineMilestones" class="timeline-milestones"></div>
+      </section>
+
+      <section class="musk-section" aria-labelledby="musk-title">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Corrida espacial da dívida</p>
+            <h2 id="musk-title">Quando passa o patrimônio do Elon Musk?</h2>
+          </div>
+          <span id="muskEta" class="musk-eta">Calculando órbita...</span>
+        </div>
+        <div class="musk-dashboard">
+          <article class="musk-card">
+            <span>Patrimônio estimado do Elon</span>
+            <strong id="muskNetWorth">R$ 0,00</strong>
+            <small>Referência em reais, usando câmbio aproximado.</small>
+          </article>
+          <article class="musk-card">
+            <span>Momento da ultrapassagem</span>
+            <strong id="muskOvertakeMonth">Mês --</strong>
+            <small id="muskOvertakeDebt">A dívida ainda está aquecendo os foguetes.</small>
+          </article>
+          <article class="musk-card">
+            <span>Progresso atual</span>
+            <strong id="muskProgress">0%</strong>
+            <small id="muskProgressLabel">Ale ainda está no simulador.</small>
+          </article>
+        </div>
+        <div class="musk-race">
+          <div class="musk-track" aria-label="Progresso até ultrapassar Elon Musk">
+            <div id="muskRocket" class="musk-rocket">🚀</div>
+            <div id="muskTrail" class="musk-trail"></div>
+          </div>
+          <div class="musk-track-labels">
+            <span>Dívida do Ale</span>
+            <span>Elon Musk</span>
+          </div>
+        </div>
+        <div class="musk-chart-wrap">
+          <canvas id="muskChart" width="1100" height="360" aria-label="Gráfico da dívida contra o patrimônio de Elon Musk"></canvas>
+          <div id="muskTooltip" class="chart-tooltip" hidden></div>
+        </div>
+      </section>
+
+      <section class="chart-section" aria-labelledby="chart-title">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Evolução mensal</p>
+            <h2 id="chart-title">Gráfico interativo da dívida</h2>
+          </div>
+          <div class="month-controls" aria-label="Navegar pelos meses">
+            <button id="prevMonth" type="button" aria-label="Mês anterior">-</button>
+            <input id="monthSlider" type="range" min="0" max="150" value="0" />
+            <button id="nextMonth" type="button" aria-label="Próximo mês">+</button>
+          </div>
+        </div>
+
+        <div class="chart-wrap">
+          <canvas id="debtChart" width="1100" height="420" aria-label="Gráfico de linha da dívida"></canvas>
+          <div id="chartTooltip" class="chart-tooltip" hidden></div>
+        </div>
+      </section>
+
+      <section class="projection-list" aria-labelledby="projection-title">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Boletim do prejuízo</p>
+            <h2 id="projection-title">Acompanhamento mês a mês</h2>
+          </div>
+          <button id="jumpToBillion" type="button">Ver chegada no 1 bilhão</button>
+        </div>
+        <div id="monthCards" class="month-cards"></div>
+        <div class="month-list-footer">
+          <span id="monthListStatus">Mostrando 12 meses</span>
+          <button id="loadMoreMonths" type="button">Mostrar mais 12 meses</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
