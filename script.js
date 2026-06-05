@@ -288,6 +288,10 @@ const elements = {
   muskTrail: document.querySelector("#muskTrail"),
   muskChart: document.querySelector("#muskChart"),
   muskTooltip: document.querySelector("#muskTooltip"),
+  introScreen: document.querySelector("#introScreen"),
+  introVideo: document.querySelector("#introVideo"),
+  enterSite: document.querySelector("#enterSite"),
+  mainApp: document.querySelector("#mainApp"),
   monthCards: document.querySelector("#monthCards"),
   monthListStatus: document.querySelector("#monthListStatus"),
   prevMonth: document.querySelector("#prevMonth"),
@@ -1027,6 +1031,20 @@ function stopDraggingChart(event) {
   }
 }
 
+function enterMainApp() {
+  elements.introScreen.classList.add("is-hidden");
+  elements.mainApp.removeAttribute("aria-hidden");
+  document.body.classList.remove("intro-active");
+}
+
+function scheduleIntroButton() {
+  if (elements.introScreen.dataset.buttonScheduled === "true") return;
+  elements.introScreen.dataset.buttonScheduled = "true";
+  window.setTimeout(() => {
+    elements.introScreen.classList.add("show-enter");
+  }, 3000);
+}
+
 inputs.monthSlider.addEventListener("input", () => setSelectedMonth(Number(inputs.monthSlider.value)));
 
 elements.prevMonth.addEventListener("click", () => setSelectedMonth(selectedMonth - 1));
@@ -1086,6 +1104,13 @@ elements.muskChart.addEventListener("mousemove", showMuskTooltip);
 elements.muskChart.addEventListener("mouseleave", () => {
   elements.muskTooltip.hidden = true;
 });
+elements.enterSite.addEventListener("click", enterMainApp);
+elements.introVideo.addEventListener("playing", scheduleIntroButton, { once: true });
+const introPlay = elements.introVideo.play();
+introPlay?.catch?.(() => {
+  scheduleIntroButton();
+});
+if (!elements.introVideo.paused) scheduleIntroButton();
 window.addEventListener("resize", fitCurrentDebtText);
 
 refresh();

@@ -6,8 +6,22 @@
     <title>Ale Manha-Bagatti | Dividômetro</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
-  <body>
-    <main class="app-shell">
+  <body class="intro-active">
+    <section id="introScreen" class="intro-screen" aria-label="Abertura do Dividômetro">
+      <div class="intro-video-frame">
+        <video id="introVideo" autoplay muted loop playsinline preload="auto">
+          <source src="video/al1-browser.mp4" type="video/mp4" />
+          <source src="video/al1.mov" type="video/quicktime" />
+          Seu navegador não conseguiu carregar o vídeo de abertura.
+        </video>
+        <div class="intro-video-shade"></div>
+      </div>
+      <div class="intro-action">
+        <button id="enterSite" class="intro-enter" type="button">Entrar no Dividômetro</button>
+      </div>
+    </section>
+
+    <main id="mainApp" class="app-shell" aria-hidden="true">
       <section class="hero" aria-labelledby="page-title">
         <div class="hero-copy">
           <p class="eyebrow">Ale comendo o ROXINHO do CÚbank</p>
